@@ -1,0 +1,9 @@
+import config from "./src/config/config.js";
+import app from "./src/app.js";
+import connectDB from "./src/config/database.js";
+
+await connectDB();
+
+app.listen(config.PORT, () => {
+  console.log(`Server running on port ${config.PORT}`);
+});

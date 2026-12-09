@@ -1,0 +1,162 @@
+<div class="d-flex justify-content-end mb-3">
+  <button
+    type="button"
+    class="btn bg-primary btn-sm background text-white"
+    data-bs-toggle="modal"
+    data-bs-target="#myModal"
+    (click)="addNotice()"
+  >
+    <i class="fa fa-plus"></i> Add Notice
+  </button>
+</div>
+
+<table class="table table-bordered table-hover">
+  <thead class="table-dark">
+    <tr>
+      <th class="background">Notice Title</th>
+      <th class="background">Category</th>
+      <th class="background">Published Date</th>
+      <th class="text-end background">Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (notice of notices; track notice._id) {
+    <tr>
+      <td>{{ notice.title }}</td>
+      <td>{{ notice.category }}</td>
+      <td>{{ notice.date | date: 'dd-MM-yyyy' }}</td>
+
+      <td class="text-end">
+        <i
+          class="fa fa-pencil me-4"
+          role="button"
+          data-bs-toggle="modal"
+          data-bs-target="#myModal"
+          (click)="editNotice(notice)"
+        ></i>
+
+        <i
+          class="fa fa-trash text-danger"
+          role="button"
+          (click)="deleteNotice(notice._id)"
+        ></i>
+      </td>
+    </tr>
+    } @empty {
+    <tr>
+      <td colspan="4" class="text-center">No notices found.</td>
+    </tr>
+    }
+  </tbody>
+</table>
+
+<!-- Add/Edit Notice Modal -->
+<div class="modal fade" id="myModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <h4 class="modal-title text-center">
+          {{ isEditMode ? 'Edit Notice' : 'Add Notice' }}
+        </h4>
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+        ></button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-body">
+        <form [formGroup]="noticeForm" (ngSubmit)="onSubmit()">
+          <div class="row">
+            <!-- Notice Details -->
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="eventTitle" class="form-label">
+                  Notice Title
+                </label>
+
+                <input
+                  type="text"
+                  class="form-control"
+                  id="eventTitle"
+                  formControlName="title"
+                  placeholder="Enter notice title"
+                />
+
+                @if ( noticeForm.get('title')?.invalid &&
+                noticeForm.get('title')?.touched ) {
+                <small class="text-danger"> Notice title is required. </small>
+                }
+              </div>
+
+              <div class="mb-3">
+                <label for="category" class="form-label"> Category </label>
+
+                <input
+                  type="text"
+                  class="form-control"
+                  id="category"
+                  formControlName="category"
+                  placeholder="Enter notice category"
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="noticeDate" class="form-label">
+                  Published Date
+                </label>
+
+                <input
+                  type="date"
+                  class="form-control"
+                  id="noticeDate"
+                  formControlName="date"
+                />
+              </div>
+            </div>
+
+            <!-- Notice Description -->
+            <div class="col-md-6">
+              <div class="mb-3 h-100 d-flex flex-column">
+                <label for="noticeDescription" class="form-label">
+                  Notice Description
+                </label>
+
+                <textarea
+                  class="form-control flex-grow-1"
+                  id="noticeDescription"
+                  formControlName="description"
+                  rows="8"
+                  placeholder="Enter notice description"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Modal Footer -->
+          <div class="modal-footer">
+            <button
+              type="submit"
+              class="btn btn-danger background btn-sm"
+              data-bs-dismiss="modal"
+            >
+              {{ isEditMode ? 'Update' : 'Submit' }}
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

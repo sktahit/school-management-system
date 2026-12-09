@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Angular build and cache
+dist/
+.angular/
+
+# Testing data and personal notes
+/_data/
+/pdfsample.html*
+/school_management_authentication_guide.pdf
+/Steps
+/Steps.txt
+
+# Logs
+*.log
+
+# Test coverage
+coverage/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+# Private database credentials
+/backend/dbfile

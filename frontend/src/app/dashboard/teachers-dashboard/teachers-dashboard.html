@@ -1,0 +1,184 @@
+<div class="d-flex justify-content-end mb-3">
+  <button
+    type="button"
+    class="btn bg-primary btn-sm background text-white"
+    data-bs-toggle="modal"
+    data-bs-target="#myModal"
+    (click)="addTeacher()"
+  >
+    <i class="fa fa-plus"></i> Add Teacher
+  </button>
+</div>
+
+<table class="table table-bordered table-hover">
+  <thead class="table-dark">
+    <tr>
+      <th class="background">Teacher Name</th>
+      <th class="background">Subject</th>
+      <th class="background">Designation</th>
+      <th class="background">Profile Picture</th>
+      <th class="text-end background">Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (teacher of teachers; track teacher._id) {
+    <tr>
+      <td>{{ teacher.name }}</td>
+      <td>{{ teacher.subject }}</td>
+      <td>{{ teacher.designation }}</td>
+      <td>
+        <img
+          [src]="teacher.image"
+          [alt]="teacher.name"
+          width="60"
+          height="60"
+          class="img-thumbnail"
+        />
+      </td>
+      <td class="text-end">
+        <i
+          class="fa fa-pencil me-4"
+          role="button"
+          data-bs-toggle="modal"
+          data-bs-target="#myModal"
+          (click)="editTeacher(teacher)"
+        ></i>
+
+        <i
+          class="fa fa-trash text-danger"
+          role="button"
+          (click)="deleteTeacher(teacher._id)"
+        ></i>
+      </td>
+    </tr>
+    } @empty {
+    <tr>
+      <td colspan="5" class="text-center">No teachers found.</td>
+    </tr>
+    }
+  </tbody>
+</table>
+
+<!-- Add/Edit Teacher Modal -->
+<div class="modal fade" id="myModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <h4 class="modal-title text-center">
+          {{ isEditMode ? 'Edit Teacher' : 'Add Teacher' }}
+        </h4>
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+        ></button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-body">
+        <form [formGroup]="teacherForm" (ngSubmit)="onSubmit()">
+          <div class="row">
+            <!-- Teacher Details -->
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="teacherName" class="form-label">
+                  Teacher Name
+                </label>
+
+                <input
+                  type="text"
+                  class="form-control"
+                  id="teacherName"
+                  formControlName="name"
+                  placeholder="Enter teacher name"
+                />
+
+                @if ( teacherForm.get('name')?.invalid &&
+                teacherForm.get('name')?.touched ) {
+                <small class="text-danger"> Teacher name is required. </small>
+                }
+              </div>
+
+              <div class="mb-3">
+                <label for="subject" class="form-label">Subject</label>
+
+                <input
+                  type="text"
+                  class="form-control"
+                  id="subject"
+                  formControlName="subject"
+                  placeholder="Enter subject"
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="designation" class="form-label">
+                  Designation
+                </label>
+
+                <input
+                  type="text"
+                  class="form-control"
+                  id="designation"
+                  formControlName="designation"
+                  placeholder="Enter designation"
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="profilePicture" class="form-label">
+                  Profile Picture URL
+                </label>
+
+                <input
+                  type="text"
+                  class="form-control"
+                  id="profilePicture"
+                  formControlName="image"
+                  placeholder="Enter profile picture URL"
+                />
+              </div>
+            </div>
+
+            <!-- Teacher Bio -->
+            <div class="col-md-6">
+              <div class="mb-3 h-100 d-flex flex-column">
+                <label for="bio" class="form-label">Bio</label>
+
+                <textarea
+                  class="form-control flex-grow-1"
+                  id="bio"
+                  formControlName="bio"
+                  rows="8"
+                  placeholder="Enter teacher bio"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Modal Footer -->
+          <div class="modal-footer">
+            <button
+              type="submit"
+              class="btn btn-danger background btn-sm"
+              data-bs-dismiss="modal"
+            >
+              {{ isEditMode ? 'Update' : 'Submit' }}
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
